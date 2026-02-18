@@ -61,9 +61,9 @@ const Sidebar = () => {
   )
 
   return (
-    <div className="h-screen w-72 flex flex-col border-r bg-white  transition-colors duration-300 border-slate-200 dark:border-slate-800 shrink-0 overflow-hidden">
+    <div className="h-screen w-72 flex flex-col border-r bg-white  transition-colors duration-300 border-slate-200 dark:border-slate-200 shrink-0 overflow-hidden">
       
-      <div className="p-6 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
+      <div className="p-6 flex items-center justify-between border-b border-slate-200 dark:border-gray-100">
         <div className="flex items-center space-x-3">
           <img src="/Images/Logo.png" alt="Logo" className="h-8 w-8 object-contain" />
           <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-black">Switch2itech</h1>
@@ -109,7 +109,7 @@ const Sidebar = () => {
         </div>
       </nav>
 
-      <div className="p-6 border-t border-slate-100 dark:border-slate-800 bg-white">
+      <div className="p-6 border-t border-slate-100 dark:border-slate-200 bg-white">
         <div className="flex items-center space-x-3">
           <div className="h-11 w-11 rounded-full border-2 border-slate-100 dark:border-slate-800 overflow-hidden shrink-0">
             <img 

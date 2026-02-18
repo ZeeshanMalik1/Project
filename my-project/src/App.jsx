@@ -10,6 +10,7 @@ import Project from './pages/Project/Project'
 import Client from './pages/Client/Client'
 import Testimonials from './pages/Testimonials/Testimonials'
 import Addproject from './pages/Addproject/Addproject'
+import Analytics from './pages/Analytics/Analytics'
 
 const App = () => {
   return (
@@ -21,10 +22,7 @@ const App = () => {
 
         <Route path="clients" element={<Client />} />
 
-        <Route
-          path="analytics"
-          element={<div className="p-8 font-bold">Analytics Page</div>}
-        />
+       <Route path="analytics" element={<Analytics />} />
 
         <Route path="testimonials" element={<Testimonials />} />
 

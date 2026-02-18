@@ -1,6 +1,16 @@
 import React from 'react'
 
 const Main = () => {
+  const chartData = [20, 45, 28, 80, 55, 90, 65, 85];
+  
+  const points = chartData.map((val, i) => {
+    const x = (i / (chartData.length - 1)) * 100;
+    const y = 100 - val; 
+    return `${x},${y}`;
+  }).join(' ');
+
+  const areaPoints = `0,100 ${points} 100,100`;
+
   return (
     <div className="flex flex-col lg:flex-row gap-8">
       <div className="lg:w-[70%] bg-white rounded-3xl border border-slate-100 shadow-sm p-8">
@@ -14,26 +24,55 @@ const Main = () => {
           </button>
         </div>
 
-        {/* Chart Container */}
         <div className="relative h-64 w-full">
-          {/* Background Grid Lines */}
-          <div className="absolute inset-0 flex flex-col justify-between pointer-events-none py-2 px-4">
+          <div className="absolute inset-0 flex flex-col justify-between pointer-events-none py-2">
             {[1, 2, 3, 4, 5].map((_, i) => (
               <div key={i} className="w-full border-t border-slate-100 h-0"></div>
             ))}
           </div>
 
-          {/* Graph Image - Adjusted to match the padding of the labels */}
-          <div className="relative h-full w-full px-4">
-            <img 
-              src="/Images/Dashboard/Graph.png" 
-              alt="Revenue Graph"
-              className="w-full h-full object-fill" 
-            />
+          <div className="relative h-full w-full">
+            <svg 
+              viewBox="0 0 100 100" 
+              className="w-full h-full preserve-3d" 
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <linearGradient id="gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.2" />
+                  <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              
+              <polygon
+                points={areaPoints}
+                fill="url(#gradient)"
+              />
+              
+              <polyline
+                fill="none"
+                stroke="#3b82f6"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                points={points}
+                vectorEffect="non-scaling-stroke"
+              />
+
+              {chartData.map((val, i) => (
+                <circle
+                  key={i}
+                  cx={(i / (chartData.length - 1)) * 100}
+                  cy={100 - val}
+                  r="3"
+                  className="fill-white stroke-blue-500 stroke-[2px]"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
+            </svg>
           </div>
 
-          {/* Month Labels */}
-          <div className="flex justify-between mt-6 px-4">
+          <div className="flex justify-between mt-6">
             {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'].map((month) => (
               <span key={month} className="text-[10px] font-bold text-slate-400 uppercase tracking-wider w-0 flex justify-center whitespace-nowrap">
                 {month}

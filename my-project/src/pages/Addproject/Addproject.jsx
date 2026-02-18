@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Send, Layout, Tag, AlignLeft } from "lucide-react";
 
 const Addproject = () => {
   const [project, setProject] = useState({
@@ -7,66 +8,89 @@ const Addproject = () => {
     description: "",
   });
 
-  // Handle input change
   const handleChange = (e) => {
     setProject({ ...project, [e.target.name]: e.target.value });
   };
 
-  // Handle form submit
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Project Submitted:", project);
-    // You can send this data to your backend here
-    // For now, we'll just reset the form
     setProject({ title: "", category: "", description: "" });
   };
 
   return (
-    <div className="max-w-md mx-auto mt-10 p-5 border rounded shadow">
-      <h2 className="text-xl font-bold mb-5">Add Project</h2>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div>
-          <label className="block mb-1 font-medium">Title</label>
+    <div className="w-full transition-colors duration-300">
+      <div className="mb-8">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+          Create New Project
+        </h2>
+        <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
+          Fill in the details below to initialize your new project workspace.
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="space-y-2">
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
+            <Layout size={16} className="text-indigo-500" />
+            Project Title
+          </label>
           <input
             type="text"
             name="title"
             value={project.title}
             onChange={handleChange}
-            className="w-full border px-3 py-2 rounded"
-            placeholder="Enter project title"
+            className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+            placeholder="e.g. E-commerce Dashboard"
             required
           />
         </div>
-        <div>
-          <label className="block mb-1 font-medium">Category</label>
-          <input
-            type="text"
+
+        <div className="space-y-2">
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
+            <Tag size={16} className="text-indigo-500" />
+            Category
+          </label>
+          <select
             name="category"
             value={project.category}
             onChange={handleChange}
-            className="w-full border px-3 py-2 rounded"
-            placeholder="Enter project category"
+            className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all appearance-none"
             required
-          />
+          >
+            <option value="" disabled>Select a category</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Mobile App">Mobile App</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Branding">Branding</option>
+          </select>
         </div>
-        <div>
-          <label className="block mb-1 font-medium">Description</label>
+
+        <div className="space-y-2">
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
+            <AlignLeft size={16} className="text-indigo-500" />
+            Description
+          </label>
           <textarea
             name="description"
             value={project.description}
             onChange={handleChange}
-            className="w-full border px-3 py-2 rounded"
-            placeholder="Enter project description"
+            className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all resize-none"
+            placeholder="Describe the project scope and objectives..."
             rows={4}
             required
           ></textarea>
         </div>
-        <button
-          type="submit"
-          className="bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition"
-        >
-          Add Project
-        </button>
+
+        <div className="pt-4 flex items-center gap-3">
+          <button
+            type="submit"
+            className="flex-1 bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all shadow-lg shadow-indigo-200 dark:shadow-none flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Send size={18} />
+            Publish Project
+          </button>
+        </div>
       </form>
     </div>
   );
